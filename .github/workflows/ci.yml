@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks
+        run: |
+          set -euo pipefail
+          version=v8.21.3
+          checksum=38e048cf3db314e81da47c0beabe5ee28989243a953a06778143184f7a12a50d
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/${version}/gitleaks_8.21.3_linux_x64.tar.gz" -o gitleaks.tgz
+          echo "${checksum}  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz
+          ./gitleaks detect --source . --no-banner --redact --log-opts="-n 50"
