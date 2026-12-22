@@ -17,7 +17,7 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: &id001
+    update-types:
     - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend/analytics-worker
@@ -36,7 +36,8 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend/redirect-worker
   schedule:
@@ -54,7 +55,8 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /frontend
   schedule:
@@ -72,4 +74,5 @@ updates:
   target-branch: develop
   ignore:
   - dependency-name: '*'
-    update-types: *id001
+    update-types:
+    - version-update:semver-major
