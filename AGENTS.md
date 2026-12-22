@@ -8,13 +8,12 @@ URL shortener with playful roasts as part of the experience. See `README.md`.
 
 ## Stack
 
-- Frontend: React 18, TypeScript, Vite (`frontend/`).
-- Backend: Cloudflare Workers (`backend/redirect-worker/`, `backend/analytics-worker/`).
+- Frontend: React 19, TypeScript, Vite, Tailwind (`frontend/`).
+- Redirect and API: Cloudflare Pages Functions in `frontend/functions/` (not a separate worker).
 
 ## Layout
 
-- `frontend/` — web UI
-- `backend/redirect-worker/`, `backend/analytics-worker/`
+- `frontend/` — web UI, functions, and redirect logic
 - `PLAN.md`, `DECISIONS.md`
 
 ## Verification
