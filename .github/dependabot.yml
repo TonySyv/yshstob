@@ -15,6 +15,10 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend/analytics-worker
   schedule:
@@ -30,6 +34,10 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /backend/redirect-worker
   schedule:
@@ -45,6 +53,10 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
 - package-ecosystem: npm
   directory: /frontend
   schedule:
@@ -60,3 +72,7 @@ updates:
   commit-message:
     prefix: deps
   target-branch: develop
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
